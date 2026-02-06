@@ -1,0 +1,70 @@
+{% extends 'App/base.html' %}
+{% load static %}
+
+{% block title %}Главная - SoftStore{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Лучшее программное обеспечение</h1>
+        <p>Лицензионные программы для работы, творчества и развлечений</p>
+        <a href="{% url 'catalog' %}" class="hero-btn">Смотреть каталог</a>
+    </div>
+    <div class="hero-image">
+        <img src="{% static 'App/images/hero-software.gif' %}" alt="Программное обеспечение">
+    </div>
+</section>
+
+<section class="featured">
+    <h2>Рекомендуем</h2>
+    <div class="software-grid">
+        {% for software in featured_software %}
+        <div class="software-card">
+            <div class="card-image">
+                {% if software.image and software.image.url %}
+                <img src="{{ software.image.url }}" alt="{{ software.name }}">
+                {% else %}
+                <div class="no-image">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-content">
+                <span class="category-badge">{{ software.get_software_type_display }}</span>
+                <h3><a href="{% url 'product_detail' software.slug %}">{{ software.name }}</a></h3>
+                <p class="developer">{{ software.developer }}</p>
+                <p class="short-description">{{ software.short_description|truncatechars:80 }}</p>
+                <div class="card-footer">
+                    <div class="price">{{ software.price }} ₽</div>
+                    <a href="{% url 'product_detail' software.slug %}" class="buy-btn">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="no-products">Нет рекомендуемых товаров</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="categories">
+    <h2>Категории</h2>
+    <div class="categories-grid">
+        <a href="{% url 'catalog' %}?q=игры" class="category-card">
+            <i class="fas fa-gamepad"></i>
+            <h3>Игры</h3>
+        </a>
+        <a href="{% url 'catalog' %}?q=графика" class="category-card">
+            <i class="fas fa-paint-brush"></i>
+            <h3>Графика</h3>
+        </a>
+        <a href="{% url 'catalog' %}?q=офис" class="category-card">
+            <i class="fas fa-file-excel"></i>
+            <h3>Офис</h3>
+        </a>
+        <a href="{% url 'catalog' %}?q=разработка" class="category-card">
+            <i class="fas fa-code"></i>
+            <h3>Разработка</h3>
+        </a>
+    </div>
+</section>
+{% endblock %}

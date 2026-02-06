@@ -1,0 +1,21 @@
+{% extends 'App/base.html' %}
+{% load static %}
+
+{% block title %}Корзина - SoftStore{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h1>Корзина</h1>
+    
+    <div class="empty-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <h3>Корзина пуста</h3>
+        <p>Добавьте товары из каталога</p>
+        <a href="{% url 'catalog' %}" class="btn">Перейти в каталог</a>
+        <p class="cart-note">
+            <i class="fas fa-info-circle"></i>
+            Корзина в демо-режиме
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'App/base.html' %}
+{% load static %}
+
+{% block title %}{{ software.name }} - SoftStore{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="product-header">
+        <div class="product-gallery">
+            {% if software.image and software.image.url %}
+            <img src="{{ software.image.url }}" alt="{{ software.name }}">
+            {% else %}
+            <div class="no-image" style="height: 400px;">
+                <i class="fas fa-laptop-code"></i>
+                <p>Изображение отсутствует</p>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="product-info">
+            <span class="category-badge">{{ software.get_software_type_display }}</span>
+            <h1>{{ software.name }}</h1>
+            <p class="developer">Разработчик: <strong>{{ software.developer }}</strong></p>
+            <p class="version">Версия: <strong>{{ software.version|default:"Не указана" }}</strong></p>
+            
+            <div class="product-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Категория</span>
+                    <span class="meta-value">{{ software.category.name }}</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Дата выхода</span>
+                    <span class="meta-value">{{ software.release_date }}</span>
+                </div>
+            </div>
+            
+            <div class="product-price">
+                {{ software.price }} ₽
+            </div>
+            
+            <div class="action-buttons">
+                <button class="buy-now">
+                    <i class="fas fa-shopping-cart"></i> Купить
+                </button>
+                <button class="add-to-cart">
+                    <i class="fas fa-plus"></i> В корзину
+                </button>
+            </div>
+            
+            <div class="short-description">
+                <h3>Краткое описание</h3>
+                <p>{{ software.short_description }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="product-description">
+        <h2>Описание</h2>
+        <div class="description-content">
+            {{ software.description|linebreaks }}
+        </div>
+    </div>
+    
+    {% if software.system_requirements %}
+    <div class="system-requirements">
+        <h3>Системные требования</h3>
+        <pre>{{ software.system_requirements }}</pre>
+    </div>
+    {% endif %}
+</div>
+
+{% if related_software %}
+<section class="related-products">
+    <h2>Похожие товары</h2>
+    <div class="software-grid">
+        {% for software in related_software %}
+        <div class="software-card">
+            <div class="card-image">
+                {% if software.image and software.image.url %}
+                <img src="{{ software.image.url }}" alt="{{ software.name }}">
+                {% else %}
+                <div class="no-image">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-content">
+                <span class="category-badge">{{ software.get_software_type_display }}</span>
+                <h3><a href="{% url 'product_detail' software.slug %}">{{ software.name }}</a></h3>
+                <p class="developer">{{ software.developer }}</p>
+                <div class="card-footer">
+                    <div class="price">{{ software.price }} ₽</div>
+                    <a href="{% url 'product_detail' software.slug %}" class="buy-btn">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

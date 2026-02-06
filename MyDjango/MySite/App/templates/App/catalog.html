@@ -1,0 +1,111 @@
+{% extends 'App/base.html' %}
+{% load static %}
+
+{% block title %}Каталог ПО - SoftStore{% endblock %}
+
+{% block content %}
+<div class="catalog-header">
+    <h1>Каталог программного обеспечения</h1>
+    <p>Найдено товаров: {{ software_list.count }}</p>
+</div>
+
+<div class="catalog-filters">
+    <form method="get" action="{% url 'catalog' %}" class="catalog-search-form">
+        <div class="search-input-wrapper">
+            <input type="text" name="q" value="{{ query }}" placeholder="Поиск в каталоге...">
+            <button type="submit" class="search-submit-btn">
+                <i class="fas fa-search"></i> Найти
+            </button>
+        </div>
+        
+        {% if query %}
+        <div class="search-info">
+            <span>Результаты поиска: "{{ query }}"</span>
+            <a href="{% url 'catalog' %}" class="clear-search">
+                <i class="fas fa-times"></i> Сбросить поиск
+            </a>
+        </div>
+        {% endif %}
+    </form>
+</div>
+
+{% if software_list %}
+<div class="software-grid">
+    {% for software in software_list %}
+    <div class="software-card">
+        <div class="card-image">
+            {% if software.image and software.image.url %}
+            <img src="{{ software.image.url }}" alt="{{ software.name }}">
+            {% else %}
+            <div class="no-image">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            {% endif %}
+        </div>
+        <div class="card-content">
+            <span class="category-badge">{{ software.get_software_type_display }}</span>
+            <h3><a href="{% url 'product_detail' software.slug %}">{{ software.name }}</a></h3>
+            <p class="developer">{{ software.developer }}</p>
+            <p class="short-description">{{ software.short_description|truncatechars:100 }}</p>
+            <div class="card-footer">
+                <div class="price">{{ software.price }} ₽</div>
+                <a href="{% url 'product_detail' software.slug %}" class="buy-btn">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="no-results">
+    <i class="fas fa-search"></i>
+    <h3>Ничего не найдено</h3>
+    <p>Попробуйте изменить запрос поиска</p>
+    <div class="search-tips">
+        <p>Примеры поиска:</p>
+        <ul>
+            <li>"игры" - Counter-Strike, Cyberpunk</li>
+            <li>"графика" - Photoshop, Illustrator</li>
+            <li>"офис" - Microsoft Office</li>
+            <li>"разработка" - Visual Studio, PyCharm</li>
+        </ul>
+    </div>
+    <a href="{% url 'catalog' %}" class="btn">Показать все товары</a>
+</div>
+{% endif %}
+
+<style>
+.search-tips {
+    text-align: left;
+    background: var(--light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin: 2rem auto;
+    max-width: 600px;
+}
+
+.search-tips p {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.search-tips ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.search-tips li {
+    padding: 0.25rem 0;
+    color: var(--gray);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+}
+</style>
+{% endblock %}
